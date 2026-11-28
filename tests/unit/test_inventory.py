@@ -11,6 +11,12 @@ def test_purchase_returns_remaining_stock(quantity, expected):
     assert remaining_stock(5, quantity) == expected
 
 
+@pytest.mark.parametrize(
+    ("quantity", "expected"), [(1, 0)],
+)
+def test_purchase_buy_one_unit(quantity, expected):
+    assert remaining_stock(1, quantity) == expected
+
 @pytest.mark.parametrize("quantity", [-1, 0])
 def test_purchase_requires_positive_quantity(quantity):
     with pytest.raises(ValueError, match="Quantity must be positive"):
