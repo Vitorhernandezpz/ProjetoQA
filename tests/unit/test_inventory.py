@@ -27,3 +27,20 @@ def test_purchase_requires_positive_quantity(quantity):
 def test_purchase_rejects_insufficient_stock(available, quantity):
     with pytest.raises(ValueError, match="Insufficient stock"):
         remaining_stock(available, quantity)
+
+@pytest.mark.parametrize(("available", "quantity"), [(20, 11)])
+def test_purchase_order_limit_exceeded(available, quantity):
+    with pytest.raises(ValueError, match="Order limit exceeded"):
+        remaining_stock(available, quantity)
+
+@pytest.mark.parametrize(("available", "quantity"), [(5, 11)])
+def test_purchase_limit_up(available, quantity):
+    with pytest.raises(ValueError, match="Order limit exceeded"):
+        remaining_stock(available, quantity)
+        
+@pytest.mark.parametrize(
+    ("quantity", "expected"), [(10, 10)],
+)
+def test_purchase_buy_limit_unit(quantity, expected):
+    assert remaining_stock(20, quantity) == expected
+

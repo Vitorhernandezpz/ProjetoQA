@@ -2,6 +2,8 @@
 
 Comece pelo [laboratório 1 — comprar a última unidade](docs/01-estoque.md). Reserve até cinco horas para especificar, testar, provocar a falha e revisar a mudança.
 
+Continue com o [exercício 1.1 — limite de unidades por pedido](docs/01a-limite-pedido.md) para praticar uma nova regra e suas fronteiras antes de avançar para integração.
+
 | Entrega | Pergunta de qualidade |
 | --- | --- |
 | 1 · Estoque e pytest | Qual valor de entrada distingue uma compra válida de uma recusa indevida? |
